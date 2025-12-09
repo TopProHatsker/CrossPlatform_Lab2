@@ -1,6 +1,7 @@
 ﻿using Lab2.Data;
 using Lab2.DTOs;
 using Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +27,7 @@ namespace Lab2.Controllers
 
         // GET: api/orders
         [HttpGet]
+        [Authorize(Roles = "User,Admin")] // Доступно авторизованным пользователям
         public async Task<ActionResult<IEnumerable<Order>>> GetOrders()
         {
             var orders = await _orderRepository.GetAllAsync();
@@ -34,6 +36,7 @@ namespace Lab2.Controllers
 
         // GET: api/orders/5
         [HttpGet("{id}")]
+        [Authorize(Roles = "User,Admin")] // Доступно авторизованным пользователям
         public async Task<ActionResult<Order>> GetOrder(int id)
         {
             var order = await _orderRepository.GetByIdWithItemsAsync(id);
@@ -45,6 +48,7 @@ namespace Lab2.Controllers
 
         // POST: api/orders
         [HttpPost]
+        [Authorize(Roles = "User,Admin")] // Доступно авторизованным пользователям
         public async Task<ActionResult<Order>> CreateOrder([FromBody] CreateOrderDto orderDto)
         {
             // Валидация
